@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Masuk | Cihuy Belajar</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to bottom right, #ffe6f0, #fff0f5);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .sign-container {
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(15px);
+      border-radius: 18px;
+      padding: 40px 30px;
+      max-width: 400px;
+      width: 100%;
+      box-shadow: 0 10px 25px rgba(255, 105, 180, 0.2);
+    }
+
+    h2 {
+      text-align: center;
+      color: #ff1493;
+      margin-bottom: 25px;
+      font-size: 28px;
+      font-weight: 700;
+    }
+
+    label {
+      font-size: 15px;
+      font-weight: 600;
+      color: #444;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px 15px;
+      border-radius: 10px;
+      border: 2px solid transparent;
+      background-color: rgba(255, 255, 255, 0.8);
+      font-size: 15px;
+      margin-bottom: 20px;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #ff69b4;
+      box-shadow: 0 0 8px rgba(255, 20, 147, 0.4);
+      background-color: #fff;
+    }
+
+    .btn-pink {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(90deg, #ff69b4, #ff1493);
+      color: white;
+      font-size: 16px;
+      font-weight: 600;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .btn-pink:hover {
+      background: linear-gradient(90deg, #ff1493, #ff69b4);
+      transform: scale(1.03);
+    }
+
+    .switch {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 14px;
+    }
+
+    .switch a {
+      color: #ff1493;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .switch a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="sign-container">
+    <h2>Masuk ke Akun Anda</h2>
+    <form action="home.html" method="POST">
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" placeholder="Alamat Email" required>
+
+      <label for="password">Kata Sandi</label>
+      <input type="password" id="password" name="password" placeholder="••••••••" required>
+
+      <button type="submit" class="btn-pink">Masuk</button>
+    </form>
+
+    <div class="switch">
+      Belum punya akun? <a href="#">Daftar Sekarang</a>
+    </div>
+  </div>
+
+  <script>
+  const loginForm = document.querySelector('form');
+
+  loginForm.addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    const inputEmail = document.getElementById('email').value.trim();
+    const inputPassword = document.getElementById('password').value;
+
+    const storedEmail = localStorage.getItem('registeredEmail');
+    const storedPassword = localStorage.getItem('registeredPassword');
+
+    if (inputEmail === storedEmail && inputPassword === storedPassword) {
+      alert("Login berhasil!");
+      window.location.href = "home.html";
+    } else {
+      alert("❌ Email atau kata sandi salah.");
+    }
+  });
+</script>
+
+</body>
+</html>
